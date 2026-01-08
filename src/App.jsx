@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X, Linkedin, Mail, Phone, Code, Award, BookOpen, Target, Globe, Sun, Moon } from 'lucide-react';
+import { Menu, X, Linkedin, Mail, Code, Award, BookOpen, Target, Globe, Sun, Moon } from 'lucide-react';
 import heroImage from '../image2.jpg';
 import profilePhoto from '../intro.jpg';
 import sh1 from '../sh1.png';
@@ -18,11 +18,44 @@ import ai3 from '../ai3.png';
 import ai4 from '../ai4.png';
 import './App.css';
 
-const technicalSkills = ['Java', 'C', 'Python', 'SQL', 'DBMS', 'MongoDB', 'Power BI', 'IoT', 'Data Structures', 'Algorithms'];
-const softSkills = ['Leadership', 'Problem Solving', 'Communication', 'Collaboration', 'Multitasking', 'Decision Making', 'Attention to Detail', 'Logical Reasoning'];
-const coursework = ['Java Programming', 'DBMS', 'Data Structures', 'Algorithms', 'MongoDB', 'IoT Fundamentals', 'AI Fundamentals'];
+const frontendSkills = ['React', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Responsive UI', 'Accessibility', 'Vite'];
+const backendSkills = ['Node.js', 'Express', 'Python', 'REST APIs', 'Authentication', 'MQTT', 'WebSockets'];
+const databaseSkills = ['MongoDB', 'PostgreSQL', 'MySQL', 'SQL', 'Redis', 'Prisma'];
+const toolsSkills = ['Git', 'GitHub', 'CI/CD (GitHub Actions)', 'Docker (basic)', 'Postman', 'Figma', 'Jira'];
+const softSkills = ['Communication', 'Leadership', 'Problem Solving', 'Collaboration', 'Adaptability', 'Time Management', 'Critical Thinking', 'Presentation Skills', 'Mentoring'];
+const coursework = ['Web Technologies', 'Data Structures & Algorithms', 'Database Management Systems', 'Operating Systems', 'Computer Networks', 'Software Engineering', 'Cloud Fundamentals', 'AI Fundamentals'];
 const certifications = ['Python Programming', 'Data Analysis', 'Power BI', 'SQL Server', 'IoT Management', 'Product-a-thon IoT 3.0'];
 const languages = ['Telugu', 'English', 'Hindi'];
+const skillCategories = [
+  {
+    title: 'Frontend',
+    accentClass: 'hover:border-blue-500 hover:shadow-blue-500/20',
+    pillClass: 'hover:from-blue-500 hover:to-cyan-500',
+    icon: <Code size={24} className="transition-transform duration-300 hover:rotate-12 animate-float" />,
+    skills: frontendSkills,
+  },
+  {
+    title: 'Backend',
+    accentClass: 'hover:border-emerald-500 hover:shadow-emerald-500/20',
+    pillClass: 'hover:from-emerald-500 hover:to-green-500',
+    icon: <Code size={24} className="transition-transform duration-300 hover:rotate-12 animate-float" />,
+    skills: backendSkills,
+  },
+  {
+    title: 'Databases & Cloud',
+    accentClass: 'hover:border-cyan-500 hover:shadow-cyan-500/20',
+    pillClass: 'hover:from-cyan-500 hover:to-sky-500',
+    icon: <Globe size={24} className="transition-transform duration-300 hover:rotate-12 animate-float" />,
+    skills: databaseSkills,
+  },
+  {
+    title: 'Tools & Design',
+    accentClass: 'hover:border-purple-500 hover:shadow-purple-500/20',
+    pillClass: 'hover:from-purple-500 hover:to-pink-500',
+    icon: <Target size={24} className="transition-transform duration-300 hover:rotate-12 animate-float" />,
+    skills: toolsSkills,
+  },
+];
 const projects = [
   {
     title: 'Automated Home Control System',
@@ -234,13 +267,13 @@ export default function Portfolio() {
           <div className="relative p-6 overflow-hidden transition-all duration-500 bg-gray-900 border border-gray-700 rounded-lg sm:p-8 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/20 hover:scale-105 group">
             <div className="absolute inset-0 opacity-0 shimmer-effect group-hover:opacity-100"></div>
             <p className="relative z-10 mb-4 leading-relaxed text-gray-300">
-              I am a Computer Science Engineering student with a strong passion for coding and problem-solving. My journey in tech has been driven by curiosity and a desire to create innovative solutions to real-world problems.
+              I am a Computer Science Engineering student with a strong passion for coding and problem-solving. My journey in tech has been driven by curiosity and a continuous desire to learn and create innovative solutions to real-world problems.
             </p>
             <p className="relative z-10 mb-4 leading-relaxed text-gray-300">
-              With solid skills in Java, C, and DBMS, I've actively participated in hackathons including the Smart India Hackathon, where I enjoy tackling challenging tasks and developing creative solutions. I'm constantly learning new technologies and expanding my knowledge base.
+              Throughout my academic journey, I've expanded my expertise across modern web technologies including React, Node.js, and MongoDB, while building projects that combine IoT, AI, and full-stack development. I've actively participated in hackathons like the Smart India Hackathon, where I tackle challenging problems and turn ideas into working solutions.
             </p>
             <p className="relative z-10 leading-relaxed text-gray-300">
-              Beyond coding, I enjoy strategic games like chess and carrom, which help me develop critical thinking and quick decision-making skills that I apply to my technical work.
+              I'm constantly exploring new technologies—from designing responsive UIs with Tailwind CSS and Figma to implementing cloud solutions and building intelligent systems with Machine Learning. Beyond coding, I enjoy strategic games like chess and carrom, which sharpen my critical thinking and decision-making skills that I apply to my technical work.
             </p>
           </div>
         </div>
@@ -251,36 +284,42 @@ export default function Portfolio() {
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-8 text-3xl font-bold text-center text-blue-400 transition-transform duration-300 hover:scale-105">Skills & Technologies</h2>
           
-          <div className="grid grid-cols-1 gap-8 mb-12 md:grid-cols-2">
-            {/* Technical Skills */}
-            <div className="relative p-6 overflow-hidden transition-all duration-500 bg-gray-800 border border-gray-700 rounded-lg hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/20 hover:scale-105 group">
-              <div className="absolute inset-0 opacity-0 shimmer-effect group-hover:opacity-100"></div>
-              <h3 className="relative z-10 flex items-center gap-2 mb-4 text-xl font-semibold text-blue-300">
-                <Code size={24} className="transition-transform duration-300 hover:rotate-12 animate-float" />
-                Technical Skills
-              </h3>
-              <div className="relative z-10 flex flex-wrap justify-center gap-2 sm:justify-start">
-                {technicalSkills.map((skill, index) => (
-                  <div key={index} className="skill-tooltip" data-tooltip={skill}>
-                    <button className="px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-900 text-xs sm:text-sm font-medium rounded-full border border-gray-700 hover:bg-gradient-to-r hover:from-blue-500 hover:to-cyan-500 hover:border-blue-400 transform hover:scale-105 sm:hover:scale-110 active:scale-95 hover:shadow-lg hover:shadow-blue-500/50 transition-all duration-300 cursor-pointer whitespace-nowrap hover:-translate-y-1">
-                      {skill}
-                    </button>
-                  </div>
-                ))}
+          <div className="grid grid-cols-1 gap-8 mb-12 lg:grid-cols-2 xl:grid-cols-3">
+            {skillCategories.map((category, index) => (
+              <div
+                key={index}
+                className={`relative p-6 overflow-hidden transition-all duration-500 bg-gray-800 border border-gray-700 rounded-lg hover:scale-105 group ${category.accentClass}`}
+              >
+                <div className="absolute inset-0 opacity-0 shimmer-effect group-hover:opacity-100"></div>
+                <h3 className="relative z-10 flex items-center gap-2 mb-4 text-xl font-semibold text-blue-300">
+                  {category.icon}
+                  <span>{category.title}</span>
+                </h3>
+                <div className="relative z-10 flex flex-wrap justify-center gap-2 sm:justify-start">
+                  {category.skills.map((skill) => (
+                    <div key={skill} className="skill-tooltip" data-tooltip={skill}>
+                      <button
+                        className={`px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-900 text-xs sm:text-sm font-medium rounded-full border border-gray-700 transform hover:scale-105 sm:hover:scale-110 active:scale-95 hover:shadow-lg transition-all duration-300 cursor-pointer whitespace-nowrap hover:-translate-y-1 hover:bg-gradient-to-r ${category.pillClass}`}
+                      >
+                        {skill}
+                      </button>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            ))}
 
             {/* Soft Skills */}
-            <div className="relative p-6 overflow-hidden transition-all duration-500 bg-gray-800 border border-gray-700 rounded-lg hover:border-purple-500 hover:shadow-xl hover:shadow-purple-500/20 hover:scale-105 group">
+            <div className="relative p-6 overflow-hidden transition-all duration-500 bg-gray-800 border border-gray-700 rounded-lg hover:border-rose-500 hover:shadow-rose-500/20 hover:scale-105 group">
               <div className="absolute inset-0 opacity-0 shimmer-effect group-hover:opacity-100"></div>
-              <h3 className="relative z-10 flex items-center gap-2 mb-4 text-xl font-semibold text-purple-300">
+              <h3 className="relative z-10 flex items-center gap-2 mb-4 text-xl font-semibold text-rose-300">
                 <Target size={24} className="transition-transform duration-300 hover:rotate-12 animate-float" />
                 Soft Skills
               </h3>
               <div className="relative z-10 flex flex-wrap justify-center gap-2 sm:justify-start">
                 {softSkills.map((skill, index) => (
                   <div key={index} className="skill-tooltip" data-tooltip={skill}>
-                    <button className="px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-900 text-xs sm:text-sm font-medium rounded-full border border-gray-700 hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 hover:border-purple-400 transform hover:scale-105 sm:hover:scale-110 active:scale-95 hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 cursor-pointer whitespace-nowrap hover:-translate-y-1">
+                    <button className="px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-900 text-xs sm:text-sm font-medium rounded-full border border-gray-700 hover:bg-gradient-to-r hover:from-rose-500 hover:to-orange-500 hover:border-rose-400 transform hover:scale-105 sm:hover:scale-110 active:scale-95 hover:shadow-lg hover:shadow-rose-500/50 transition-all duration-300 cursor-pointer whitespace-nowrap hover:-translate-y-1">
                       {skill}
                     </button>
                   </div>
@@ -306,7 +345,7 @@ export default function Portfolio() {
                 <p className="text-gray-400">Geethanjali College of Engineering and Technology</p>
                 <p className="mb-2 text-gray-500">Expected Graduation: September 2027</p>
                 <span className="inline-block px-3 sm:px-4 py-1 sm:py-1.5 bg-green-500/10 text-green-400 rounded-full border border-green-500/30 font-semibold text-xs sm:text-sm transform hover:scale-105 sm:hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer hover:-translate-y-0.5 hover:shadow-lg hover:shadow-green-500/30">
-                  GPA: 8.26
+                  GPA: 8.31
                 </span>
               </div>
             </div>
@@ -390,7 +429,7 @@ export default function Portfolio() {
           <h2 className="mb-8 text-3xl font-bold text-blue-400 transition-transform duration-300 hover:scale-105">Get In Touch</h2>
           <p className="mb-8 text-gray-300">Feel free to reach out for collaborations, opportunities, or just to connect!</p>
           
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 sm:gap-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
             <a href="mailto:akellachakry@gmail.com" className="relative p-4 overflow-hidden transition-all duration-500 transform bg-gray-900 border border-gray-700 rounded-lg hover:bg-gray-700 sm:p-6 hover:border-blue-500 hover:shadow-2xl hover:shadow-blue-500/30 hover:scale-105 sm:hover:scale-110 active:scale-95 group hover:-translate-y-1">
               <div className="absolute inset-0 transition-all duration-500 bg-gradient-to-br from-blue-500/0 to-blue-500/0 group-hover:from-blue-500/10 group-hover:to-purple-500/10"></div>
               <Mail className="relative z-10 mx-auto mb-2 text-blue-400 transition-all duration-300 sm:mb-3 group-hover:scale-125 group-hover:rotate-12 animate-float" size={28} />
@@ -398,14 +437,7 @@ export default function Portfolio() {
               <p className="relative z-10 text-xs text-gray-400 break-all transition-colors duration-300 sm:text-sm group-hover:text-blue-400">akellachakry@gmail.com</p>
             </a>
             
-            <a href="tel:+918522917404" className="relative p-4 overflow-hidden transition-all duration-500 transform bg-gray-900 border border-gray-700 rounded-lg hover:bg-gray-700 sm:p-6 hover:border-green-500 hover:shadow-2xl hover:shadow-green-500/30 hover:scale-105 sm:hover:scale-110 active:scale-95 group hover:-translate-y-1">
-              <div className="absolute inset-0 transition-all duration-500 bg-gradient-to-br from-green-500/0 to-green-500/0 group-hover:from-green-500/10 group-hover:to-emerald-500/10"></div>
-              <Phone className="relative z-10 mx-auto mb-2 text-blue-400 transition-all duration-300 sm:mb-3 group-hover:text-green-400 group-hover:scale-125 group-hover:rotate-12 animate-float" size={28} />
-              <h3 className="relative z-10 mb-1 text-sm font-semibold sm:mb-2 sm:text-base">Phone</h3>
-              <p className="relative z-10 text-xs text-gray-400 transition-colors duration-300 sm:text-sm group-hover:text-green-400">+91 8522917404</p>
-            </a>
-            
-            <a href="https://www.linkedin.com/in/a-atchayya-sastry-481484291" target="_blank" rel="noopener noreferrer" className="relative p-4 overflow-hidden transition-all duration-500 transform bg-gray-900 border border-gray-700 rounded-lg hover:bg-gray-700 sm:p-6 hover:border-blue-500 hover:shadow-2xl hover:shadow-blue-500/30 hover:scale-105 sm:hover:scale-110 active:scale-95 group sm:col-span-2 md:col-span-1 hover:-translate-y-1">
+            <a href="https://www.linkedin.com/in/a-atchayya-sastry-481484291" target="_blank" rel="noopener noreferrer" className="relative p-4 overflow-hidden transition-all duration-500 transform bg-gray-900 border border-gray-700 rounded-lg hover:bg-gray-700 sm:p-6 hover:border-blue-500 hover:shadow-2xl hover:shadow-blue-500/30 hover:scale-105 sm:hover:scale-110 active:scale-95 group hover:-translate-y-1">
               <div className="absolute inset-0 transition-all duration-500 bg-gradient-to-br from-blue-500/0 to-blue-500/0 group-hover:from-blue-500/10 group-hover:to-cyan-500/10"></div>
               <Linkedin className="relative z-10 mx-auto mb-2 text-blue-400 transition-all duration-300 sm:mb-3 group-hover:scale-125 group-hover:rotate-12 animate-float" size={28} />
               <h3 className="relative z-10 mb-1 text-sm font-semibold sm:mb-2 sm:text-base">LinkedIn</h3>
